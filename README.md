@@ -6,7 +6,7 @@ Public, daily-updated empirical telemetry from **[CrawlerPolicy.com](https://cra
 - **Bot Registry (46 Profiles)**: https://crawlerpolicy.com/bots/
 - **Methodology**: https://crawlerpolicy.com/methodology/
 - **Live JSON APIs**: [`/api/stats.json`](https://crawlerpolicy.com/api/stats.json) · [`/api/evidence.json`](https://crawlerpolicy.com/api/evidence.json) · [`/llms.txt`](https://crawlerpolicy.com/llms.txt)
-- **Last Synced**: `2026-12-30 07:03:24 UTC` (30-day rolling window, real edge traffic only — synthetic probes excluded)
+- **Last Synced**: `2026-12-30 07:03:59 UTC` (30-day rolling window, real edge traffic only — synthetic probes excluded)
 
 ## 30-Day Summary
 
