@@ -1,0 +1,36 @@
+name: Daily CrawlerPolicy Telemetry Sync
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync live stats and rebuild README
+        run: python3 scripts/sync.py
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "crawlerpolicy-bot"
+          git config user.email "bot@crawlerpolicy.com"
+          if ! git diff --quiet data/ README.md; then
+            git add data/ README.md
+            git commit -m "chore: daily telemetry snapshot ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No telemetry changes today."
+          fi
